@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/layout/Footer.tsx"
+        ],
+        "createdAt": "2026-12-16T08:06:54.885Z",
+        "reason": "Intentional GTA Vice City neon gradient matching user reference"
+      }
+    ]
+  }
+}

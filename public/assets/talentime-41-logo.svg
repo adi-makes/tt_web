@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <!-- Sky-to-Sunset Gradient inside 41 -->
+    <linearGradient id="numSkyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B66B8" />
+      <stop offset="28%" stop-color="#8A479C" />
+      <stop offset="56%" stop-color="#D85386" />
+      <stop offset="80%" stop-color="#F48056" />
+      <stop offset="100%" stop-color="#FBC663" />
+    </linearGradient>
+
+    <!-- Gold/Peach Bevel Stroke -->
+    <linearGradient id="bevelGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE8A3" />
+      <stop offset="45%" stop-color="#F59B56" />
+      <stop offset="100%" stop-color="#FFD27A" />
+    </linearGradient>
+
+    <!-- Soft Magenta Outer Glow -->
+    <filter id="logoGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#D94B92" flood-opacity="0.65" />
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#140524" flood-opacity="0.75" />
+    </filter>
+
+    <!-- Wordmark Heavy Drop Shadow -->
+    <filter id="textShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#140524" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Clip Paths for Palm Silhouettes inside 4 and 1 -->
+    <clipPath id="clipFour">
+      <path d="M308 42 L116 276 L116 356 L272 356 L272 456 L368 456 L368 356 L412 356 L412 272 L368 272 L368 42 Z M272 178 L272 272 L198 272 Z" />
+    </clipPath>
+    <clipPath id="clipOne">
+      <path d="M466 78 L532 42 L614 42 L614 374 L654 374 L654 456 L448 456 L448 374 L496 374 L496 154 L448 180 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- 3D Extrusion / Shadow Layer for "41" -->
+  <g transform="translate(8, 10)" opacity="0.92">
+    <path d="M308 42 L116 276 L116 356 L272 356 L272 456 L368 456 L368 356 L412 356 L412 272 L368 272 L368 42 Z M272 178 L272 272 L198 272 Z" fill="#2A0944" stroke="#2A0944" stroke-width="14" stroke-linejoin="round" />
+    <path d="M466 78 L532 42 L614 42 L614 374 L654 374 L654 456 L448 456 L448 374 L496 374 L496 154 L448 180 Z" fill="#2A0944" stroke="#2A0944" stroke-width="14" stroke-linejoin="round" />
+  </g>
+
+  <!-- Main "41" Numerals with Sunset Fill & Clipped Palms -->
+  <g filter="url(#logoGlow)">
+    <!-- "4" Base -->
+    <path
+      d="M308 42 L116 276 L116 356 L272 356 L272 456 L368 456 L368 356 L412 356 L412 272 L368 272 L368 42 Z M272 178 L272 272 L198 272 Z"
+      fill="url(#numSkyGrad)"
+    />
+    <!-- Palm Silhouette inside "4" -->
+    <g clip-path="url(#clipFour)" opacity="0.28" fill="#1A0633">
+      <path d="M235 460 Q245 310 268 185 L278 187 Q256 310 250 460 Z" />
+      <g transform="translate(272, 185)">
+        <path d="M0 0 Q-70 -35 -130 15 Q-70 -10 0 10 Z" />
+        <path d="M0 0 Q-45 -70 -95 -85 Q-45 -45 -4 8 Z" />
+        <path d="M0 0 Q15 -80 75 -85 Q30 -45 6 8 Z" />
+        <path d="M0 0 Q70 -45 130 -10 Q70 -18 6 10 Z" />
+        <path d="M0 0 Q80 5 115 65 Q60 20 4 12 Z" />
+        <path d="M0 0 Q-55 35 -105 90 Q-45 40 -2 12 Z" />
+      </g>
+    </g>
+    <!-- "4" Borders -->
+    <path
+      d="M308 42 L116 276 L116 356 L272 356 L272 456 L368 456 L368 356 L412 356 L412 272 L368 272 L368 42 Z M272 178 L272 272 L198 272 Z"
+      fill="none"
+      stroke="#3B0D5C"
+      stroke-width="14"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M308 42 L116 276 L116 356 L272 356 L272 456 L368 456 L368 356 L412 356 L412 272 L368 272 L368 42 Z M272 178 L272 272 L198 272 Z"
+      fill="none"
+      stroke="url(#bevelGold)"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <!-- "1" Base -->
+    <path
+      d="M466 78 L532 42 L614 42 L614 374 L654 374 L654 456 L448 456 L448 374 L496 374 L496 154 L448 180 Z"
+      fill="url(#numSkyGrad)"
+    />
+    <!-- Palm Silhouette inside "1" -->
+    <g clip-path="url(#clipOne)" opacity="0.28" fill="#1A0633">
+      <path d="M542 460 Q548 300 560 155 L570 157 Q558 300 556 460 Z" />
+      <g transform="translate(565, 155)">
+        <path d="M0 0 Q-70 -35 -130 15 Q-70 -10 0 10 Z" />
+        <path d="M0 0 Q-45 -70 -95 -85 Q-45 -45 -4 8 Z" />
+        <path d="M0 0 Q15 -80 75 -85 Q30 -45 6 8 Z" />
+        <path d="M0 0 Q70 -45 130 -10 Q70 -18 6 10 Z" />
+        <path d="M0 0 Q80 5 115 65 Q60 20 4 12 Z" />
+      </g>
+    </g>
+    <!-- "1" Borders -->
+    <path
+      d="M466 78 L532 42 L614 42 L614 374 L654 374 L654 456 L448 456 L448 374 L496 374 L496 154 L448 180 Z"
+      fill="none"
+      stroke="#3B0D5C"
+      stroke-width="14"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M466 78 L532 42 L614 42 L614 374 L654 374 L654 456 L448 456 L448 374 L496 374 L496 154 L448 180 Z"
+      fill="none"
+      stroke="url(#bevelGold)"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- "taLentime" Wordmark -->
+  <g filter="url(#textShadow)">
+    <text
+      x="400"
+      y="272"
+      text-anchor="middle"
+      font-family="var(--font-display), 'Barlow Condensed', system-ui, sans-serif"
+      font-weight="900"
+      font-size="112"
+      letter-spacing="-1"
+      fill="#FFFFFF"
+      stroke="#1C0630"
+      stroke-width="18"
+      paint-order="stroke fill"
+      stroke-linejoin="round"
+    >taLentime</text>
+  </g>
+
+  <!-- "SMS CUSAT" Subtitle -->
+  <g filter="url(#textShadow)">
+    <text
+      x="400"
+      y="324"
+      text-anchor="middle"
+      font-family="var(--font-display), 'Barlow Condensed', system-ui, sans-serif"
+      font-weight="800"
+      font-size="34"
+      letter-spacing="3"
+      fill="#FFFFFF"
+      stroke="#1C0630"
+      stroke-width="10"
+      paint-order="stroke fill"
+      stroke-linejoin="round"
+    >SMS CUSAT</text>
+  </g>
+</svg>
