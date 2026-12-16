@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { KochiSunsetBg, TalentimeLogo } from "./assets";
 
 const STATUS_STAGES = [
@@ -18,6 +18,7 @@ interface LoadingScreenProps {
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [progress, setProgress] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -94,9 +95,19 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               }}
               transition={{ ease: "linear", duration: 0.05 }}
             >
-              {/* Diagonal Stripes Overlay */}
-              <div
+              {/* Animated Diagonal Stripes Overlay */}
+              <motion.div
                 className="absolute inset-0 rounded-full opacity-35"
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { backgroundPosition: ["0px 0px", "24px 0px"] }
+                }
+                transition={{
+                  repeat: Infinity,
+                  duration: 0.9,
+                  ease: "linear",
+                }}
                 style={{
                   backgroundImage:
                     "repeating-linear-gradient(-45deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 6px, transparent 6px, transparent 12px)",
@@ -106,9 +117,20 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           </div>
 
           {/* Percentage & Status */}
-          <p className="font-['Pricedown',sans-serif] text-center text-[clamp(0.85rem,1.05vw,1.05rem)] tracking-[0.1em] text-white/90 uppercase tabular-nums drop-shadow-[0_2px_6px_rgba(13,4,23,0.95)]">
-            {roundedProgress}% &bull; {currentStatus}
-          </p>
+          <div className="flex min-h-[1.75rem] items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={currentStatus}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="font-['Pricedown',sans-serif] text-center text-[clamp(0.85rem,1.05vw,1.05rem)] tracking-[0.1em] text-white/90 uppercase tabular-nums drop-shadow-[0_2px_6px_rgba(13,4,23,0.95)]"
+              >
+                {roundedProgress}% &bull; {currentStatus}
+              </motion.p>
+            </AnimatePresence>
+          </div>
         </motion.div>
       </section>
 

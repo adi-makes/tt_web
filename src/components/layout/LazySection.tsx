@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 interface LazySectionProps {
   children: React.ReactNode;
@@ -22,6 +28,7 @@ export function LazySection({
   className = "",
 }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -45,17 +52,21 @@ export function LazySection({
 
   return (
     <div ref={ref} style={{ minHeight }} className={className}>
-      <motion.div
-        style={{
-          opacity,
-          scale,
-          y,
-          clipPath,
-          willChange: "transform, opacity, clip-path",
-        }}
-      >
-        {children}
-      </motion.div>
+      {prefersReducedMotion ? (
+        children
+      ) : (
+        <motion.div
+          style={{
+            opacity,
+            scale,
+            y,
+            clipPath,
+            willChange: "transform, opacity, clip-path",
+          }}
+        >
+          {children}
+        </motion.div>
+      )}
     </div>
   );
 }

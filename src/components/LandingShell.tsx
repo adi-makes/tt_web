@@ -53,11 +53,11 @@ export function LandingShell() {
       </AnimatePresence>
 
       <motion.div
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: isLoading ? 0 : 1, scale: isLoading ? 1.04 : 1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isLoading ? 0 : 1 }}
         transition={{
-          duration: 4.2,
-          delay: isLoading ? 0 : 2.0,
+          duration: 1.4,
+          delay: isLoading ? 0 : 0.4,
           ease: [0.16, 1, 0.3, 1],
         }}
       >
