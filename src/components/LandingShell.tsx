@@ -1,18 +1,40 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { LazySection } from "@/components/layout/LazySection";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { EventsSection } from "@/components/sections/EventsSection";
-import { HighlightsSection } from "@/components/sections/HighlightsSection";
-import { VenueMapSection } from "@/components/sections/VenueMapSection";
-import { TeamSection } from "@/components/sections/TeamSection";
+
+const EventsSection = dynamic(() =>
+  import("@/components/sections/EventsSection").then((m) => m.EventsSection)
+);
+const HighlightsSection = dynamic(() =>
+  import("@/components/sections/HighlightsSection").then(
+    (m) => m.HighlightsSection
+  )
+);
+const VenueMapSection = dynamic(() =>
+  import("@/components/sections/VenueMapSection").then((m) => m.VenueMapSection)
+);
+const TeamSection = dynamic(() =>
+  import("@/components/sections/TeamSection").then((m) => m.TeamSection)
+);
+const Footer = dynamic(() =>
+  import("@/components/layout/Footer").then((m) => m.Footer)
+);
 
 export function LandingShell() {
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   return (
     <div className="relative min-h-dvh w-full bg-[#140826] text-white">
@@ -38,12 +60,22 @@ export function LandingShell() {
         <Navbar activeHref="#home" />
         <main>
           <HeroSection />
-          <EventsSection />
-          <HighlightsSection />
-          <VenueMapSection />
-          <TeamSection />
+          <LazySection minHeight="60vh">
+            <EventsSection />
+          </LazySection>
+          <LazySection minHeight="50vh">
+            <HighlightsSection />
+          </LazySection>
+          <LazySection minHeight="55vh">
+            <VenueMapSection />
+          </LazySection>
+          <LazySection minHeight="50vh">
+            <TeamSection />
+          </LazySection>
         </main>
-        <Footer />
+        <LazySection minHeight="20vh">
+          <Footer />
+        </LazySection>
       </motion.div>
     </div>
   );

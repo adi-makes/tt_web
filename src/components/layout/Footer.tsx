@@ -12,8 +12,19 @@ const QUICK_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative z-10 w-full bg-[#0B0617] px-4 pt-8 pb-0 sm:px-8">
-      <div className="mx-auto max-w-[1440px] rounded-t-2xl border-x border-t border-b-0 border-white/15 bg-gradient-to-br from-[#161B2E]/95 via-[#1C1830]/95 to-[#281632]/95 px-6 pt-7 pb-8 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-10 sm:pt-8 sm:pb-10">
+    <footer className="relative z-10 w-full overflow-hidden bg-[#0B0617] px-4 pt-8 pb-8 sm:px-8 sm:pt-10 sm:pb-10">
+      <img
+        src="/assets/bg-footer.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_70%] select-none"
+        draggable={false}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0617]/90 via-[#0B0617]/75 to-[#0B0617]/85"
+      />
+      <div className="relative z-10 mx-auto max-w-[1440px]">
         {/* Top Row: Gradient Brand & Institution Crests */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
           <h2
