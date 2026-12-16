@@ -34,7 +34,7 @@ export function HighlightsSection() {
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="aspect-[16/10] overflow-hidden rounded-xl border border-white/10">
                 <img
-                  src="/assets/bg-sms-campus.jpg"
+                  src="/assets/bg-kochi-sunset.jpg"
                   alt="SMS CUSAT Campus"
                   className="h-full w-full object-cover"
                 />

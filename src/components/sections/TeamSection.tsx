@@ -20,7 +20,7 @@ const COLLAGE_PANELS: Record<string, CollagePanel> = {
   },
   bottomLeft: {
     id: "bottom-left",
-    src: "/assets/bg-sms-campus.jpg",
+    src: "/assets/hero-bg.jpg",
     alt: "Team member - bottom left",
   },
   topCenterLeft: {
@@ -45,7 +45,7 @@ const COLLAGE_PANELS: Record<string, CollagePanel> = {
   },
   bottomCenterRightRight: {
     id: "bottom-center-right-right",
-    src: "/assets/bg-sms-campus.jpg",
+    src: "/assets/hero-bg.jpg",
     alt: "Team member - bottom center right",
   },
   topRight: {

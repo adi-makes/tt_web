@@ -44,7 +44,7 @@ export function LandingShell() {
             key="loading-overlay"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-50"
           >
             <LoadingScreen onComplete={() => setIsLoading(false)} />
@@ -53,9 +53,13 @@ export function LandingShell() {
       </AnimatePresence>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isLoading ? 0 : 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={{ opacity: isLoading ? 0 : 1, scale: isLoading ? 1.04 : 1 }}
+        transition={{
+          duration: 4.2,
+          delay: isLoading ? 0 : 2.0,
+          ease: [0.16, 1, 0.3, 1],
+        }}
       >
         <Navbar activeHref="#home" />
         <main>

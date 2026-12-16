@@ -33,7 +33,7 @@ const CAROUSEL_EVENTS: CarouselEvent[] = [
     title: "BOARDROOM CLASH",
     category: "BEST MANAGEMENT TEAM",
     prize: "₹40,000",
-    image: "/assets/bg-sms-campus.jpg",
+    image: "/assets/hero-bg.jpg",
   },
   {
     id: "marketing-mayhem",
@@ -73,7 +73,7 @@ const CAROUSEL_EVENTS: CarouselEvent[] = [
     title: "OPS ODYSSEY",
     category: "OPERATIONS",
     prize: "₹25,000",
-    image: "/assets/bg-sms-campus.jpg",
+    image: "/assets/hero-bg.jpg",
   },
   {
     id: "startup-sprint",

@@ -1,63 +1,61 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 interface LazySectionProps {
   children: React.ReactNode;
   /** Minimum height placeholder before the section mounts */
   minHeight?: string;
-  /** Root margin for IntersectionObserver to preload slightly before entering view */
+  /** Root margin for IntersectionObserver (kept for API compatibility) */
   rootMargin?: string;
   className?: string;
 }
 
 /**
- * Defers mounting of below-the-fold sections until the user scrolls near them,
- * then reveals them with a smooth fade-in.
+ * Scroll-linked reveal wrapper for page sections using framer-motion's useScroll
+ * and useTransform (clip-path + scale + opacity + y).
  */
 export function LazySection({
   children,
   minHeight = "40vh",
-  rootMargin = "0px 0px -60px 0px",
   className = "",
 }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [hasEntered, setHasEntered] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || hasEntered) return;
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.3"],
+  });
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin, threshold: 0.01 }
-    );
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 60,
+    damping: 20,
+    restDelta: 0.001,
+  });
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasEntered, rootMargin]);
+  const opacity = useTransform(smoothProgress, [0, 1], [0.1, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [0.94, 1]);
+  const y = useTransform(smoothProgress, [0, 1], [48, 0]);
+  const clipPath = useTransform(
+    smoothProgress,
+    [0, 1],
+    ["inset(10% 0% 0% 0% round 16px)", "inset(0% 0% 0% 0% round 0px)"]
+  );
 
   return (
-    <div
-      ref={ref}
-      style={!hasEntered ? { minHeight } : undefined}
-      className={className}
-    >
-      {hasEntered ? (
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {children}
-        </motion.div>
-      ) : null}
+    <div ref={ref} style={{ minHeight }} className={className}>
+      <motion.div
+        style={{
+          opacity,
+          scale,
+          y,
+          clipPath,
+          willChange: "transform, opacity, clip-path",
+        }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

@@ -11,10 +11,8 @@ import {
 
 const DEFAULT_LOADING_BACKGROUNDS = [
   "/assets/bg-kochi-sunset.jpg",
-  "/assets/bg-sms-campus.jpg",
-  "/assets/bg-cochin-airport.jpg",
-  "/assets/bg-cochin-shipyard.jpg",
-  "/assets/bg-sms-building.jpg",
+  "/assets/bg-kochi-hero.jpg",
+  "/assets/hero-bg.jpg",
 ];
 
 interface KochiSunsetBgProps {
