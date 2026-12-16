@@ -77,9 +77,7 @@ export function LandingShell() {
             <TeamSection />
           </LazySection>
         </main>
-        <LazySection minHeight="20vh">
-          <Footer />
-        </LazySection>
+        <Footer />
       </motion.div>
     </div>
   );

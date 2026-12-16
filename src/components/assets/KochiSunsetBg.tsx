@@ -9,11 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 
-const DEFAULT_LOADING_BACKGROUNDS = [
-  "/assets/bg-kochi-sunset.jpg",
-  "/assets/bg-kochi-hero.jpg",
-  "/assets/hero-bg.jpg",
-];
+const DEFAULT_LOADING_BACKGROUNDS = ["/assets/bg-kochi-sunset.jpg"];
 
 interface KochiSunsetBgProps {
   /** Pool of background image paths; one is shown per load */
