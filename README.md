@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TALENTIME 41
 
-## Getting Started
+A GTA-inspired festival website for SMS CUSAT, built with Next.js, React, TypeScript, Framer Motion, and Three.js.
 
-First, run the development server:
+## Run
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Experience
 
-## Learn More
+- Automatic opening: an animated campus street map, moving route markers, central festival logo, and progress. It transitions after assets settle and the short opening sequence completes; Skip and Escape remain available. Reduced motion bypasses it. Slow or failed assets cannot trap visitors.
+- GTA-style desktop and portrait artwork based on the actual CUSAT administrative building, with pointer and scroll motion.
+- A real-time Three.js campus scene: mapped footprints, textured facades and roofs, palms, textured trees with distance-based detail, stepped auditorium seating, road lights, shadows, and moving vehicles.
+- One continuous scroll route through the campus, entrances, lobbies, all seven event rooms, and back outside. Scroll upward to reverse the journey. Navigation buttons are optional shortcuts.
+- A local interactive campus plan remains available without WebGL. The map needs no satellite imagery service.
+- Explore in 3D allows dragging to look around. Wheel and vertical touch gestures always scroll the page; scrolling resumes the tour. Only the intro and actual dialogs lock page scrolling.
+- Event names, categories, prizes, registration status and organizer contact appear directly on the room boards. There is no event popup.
+- Spring-smoothed camera progress, eased corridor turns and scroll-driven doors follow native page scrolling, with extra distance at each stop to read the boards. Reduced motion bypasses camera interpolation.
+- Seven event rooms use the existing festival programme. Room layouts and assignments are conceptual, not official workshop schedules.
+- Optional ambient sound, keyboard navigation, and replay.
 
-To learn more about Next.js, take a look at the following resources:
+The map is a stylized architectural interpretation. Building heights, materials, roofs, and vegetation are approximate; the geography comes from OpenStreetMap.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Edit
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/components/world/Arrival.tsx`: automatic opening and lightweight image animation. The 3D campus mounts only when needed, after the intro.
+- `public/assets/campus-intro-map.svg`: static map artwork derived from the local OSM extract.
+- `src/lib/scroll-tour.ts`: the 22 exterior, lobby, and room stops.
+- `src/components/world/EventBoard.tsx`: accessible event details projected onto each 3D board, with the same content in the non-WebGL fallback.
+- `src/components/world/prepared-model.ts`: shared loader for prepared geometry.
+- `src/components/world/campus-asset.ts` and `interior-asset.ts`: runtime model loading and instancing.
+- `src/components/world/interior-scene.ts`: authored room geometry, used by the asset preparation script.
+- `src/components/world/materials.ts`: photographic PBR maps, world-space UVs, and HDR environment lighting.
+- `public/assets/pbr/sources.json`: CC0 material sources.
+- `src/components/world/StoryExperience.tsx`: hero, tour UI, event details, menu, and contact.
+- `src/components/world/CampusWorld.tsx`: Three.js renderer, camera, picking, controls, and fallback.
+- `src/components/world/campus-scene.ts`: authored exterior geometry, used by the asset preparation script.
+- `src/lib/story.ts`: tour locations and related competitions.
+- `src/lib/festival.ts`: event names, categories, prizes, and contact.
+- `src/data/campus.json`: local OpenStreetMap extract.
+- `src/app/globals.css`: styling and responsive layouts.
 
-## Deploy on Vercel
+See [DESIGN.md](DESIGN.md), [ARTWORK.md](ARTWORK.md), and [DATA_SOURCES.md](DATA_SOURCES.md). Attribution is available at `/credits`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Confirm dates, prizes, eligibility, official venues, and registration details with the organizers before publishing. No registration or payment backend exists. Contact links open the visitor’s mail app. Related events in the tour are navigation groupings, not confirmed venue assignments.
+
+## Prepared models and performance
+
+The site uses one WebGL renderer. Campus and interior scenes share texture objects and HDR lighting; rooms are cached and prepared ahead of the scroll route. Static shadow maps are reused, vehicles are instanced, and offscreen scenes do not render. Camera movement follows display refresh; small ambient vehicle movement updates at 10 Hz while the camera is still. Texture resolution, geometry detail, and the canvas pixel-ratio cap are retained.
+
+Geometry is prepared as indexed float buffers with lossless gzip compression, so visitors do not run the procedural geometry constructors. The assets are committed in `public/assets/pbr/`. Regenerate after editing geometry, material definitions, signs, or event names:
+
+1. Run `npm run dev` in another terminal.
+2. Install the optional authoring tool: `npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium`.
+3. Run `node scripts/bake-models.mjs`. Set `CHROMIUM_EXECUTABLE` if using an existing Chromium binary, or `BAKE_BASE_URL` for a different local port.
+
+The script temporarily mounts the authoring page and removes it when finished. It is not included in the production routes. `scripts/bake-campus-page.tsx` is the exporter source. Run `npm run build` after regeneration.

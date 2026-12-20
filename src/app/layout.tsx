@@ -23,7 +23,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "TALENTIME 41 | SMS CUSAT",
   description:
-    "School of Management Studies, Cochin University of Science and Technology — Estd. 1971",
+    "TALENTIME 41, the national management festival at SMS CUSAT, Kochi. Explore management competitions, cultural nights, and the festival campus.",
 };
 
 export default function RootLayout({
@@ -36,9 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${yellowtail.variable} ${montserrat.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#140826] font-[family-name:var(--font-montserrat)] text-white selection:bg-[#E05297]/40 selection:text-white">
-        {children}
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

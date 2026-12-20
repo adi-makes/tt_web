@@ -1,0 +1,68 @@
+[
+  {
+    "id": "plaster",
+    "asset": "painted_plaster_wall",
+    "source": "https://polyhaven.com/a/painted_plaster_wall",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "roof",
+    "asset": "roof_tiles",
+    "source": "https://polyhaven.com/a/roof_tiles",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "concrete",
+    "asset": "concrete_floor_02",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "wood",
+    "asset": "wood_planks",
+    "source": "https://polyhaven.com/a/wood_planks",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "floor",
+    "asset": "wood_floor",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "ground",
+    "asset": "grass_ground",
+    "source": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "bark",
+    "asset": "palm_tree_bark",
+    "source": "https://polyhaven.com/a/palm_tree_bark",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "asphalt",
+    "asset": "asphalt_02",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "foliage",
+    "asset": "tree_small_02",
+    "source": "https://polyhaven.com/a/tree_small_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "environment",
+    "asset": "venice_sunset",
+    "source": "https://polyhaven.com/a/venice_sunset",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "campus-tree",
+    "asset": "island_tree_01",
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "license": "CC0-1.0"
+  }
+]
