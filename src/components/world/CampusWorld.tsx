@@ -125,10 +125,10 @@ export default function CampusWorld(props: WorldProps) {
     const mobile = element.clientWidth < 760,
       scene = new T.Scene(),
       camera = new T.PerspectiveCamera(40, 1, 0.05, 250);
-    scene.background = new T.Color("#c6c3b6");
-    scene.fog = new T.Fog("#c6c3b6", 58, 145);
-    scene.add(new T.HemisphereLight("#b3cae8", "#4c423e", 1.4));
-    const sun = new T.DirectionalLight("#ffd7b5", 2.4);
+    scene.background = new T.Color("#b89ac8");
+    scene.fog = new T.Fog("#b89ac8", 58, 145);
+    scene.add(new T.HemisphereLight("#d8b9f5", "#457b79", 1.5));
+    const sun = new T.DirectionalLight("#ffc49e", 2.4);
     sun.position.set(-28, 35, 18);
     sun.castShadow = true;
     sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
@@ -143,7 +143,7 @@ export default function CampusWorld(props: WorldProps) {
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.035;
     scene.add(sun);
-    const rim = new T.DirectionalLight("#b4b6e9", 0.35);
+    const rim = new T.DirectionalLight("#ef92d1", 0.65);
     rim.position.set(20, 10, -30);
     scene.add(rim);
     scene.userData.shadowDirty = true;

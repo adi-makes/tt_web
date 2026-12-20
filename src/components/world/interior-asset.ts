@@ -1,7 +1,9 @@
 import * as T from "three";
+import { venueDesign } from "@/lib/venue-design";
 import { createSurfaces } from "./materials";
 import { loadPrepared, mountPrepared } from "./prepared-model";
 export function createInterior(chapter: number, invalidate: () => void) {
+  const design = venueDesign(chapter);
   const scene = new T.Scene();
   scene.background = new T.Color("#282334");
   const surfaces = createSurfaces(invalidate),
@@ -14,7 +16,7 @@ export function createInterior(chapter: number, invalidate: () => void) {
     doors.push(...mountPrepared(asset, scene, surfaces));
     await surfaces.ready();
   });
-  scene.add(new T.HemisphereLight("#e4e0ee", "#695645", 1.1));
+  scene.add(new T.HemisphereLight(design.sky, "#695645", 1.1));
   const sun = new T.DirectionalLight("#ffddad", 1.8);
   sun.position.set(7, 10, 6);
   sun.castShadow = true;
@@ -29,7 +31,7 @@ export function createInterior(chapter: number, invalidate: () => void) {
   });
   sun.shadow.bias = -0.0003;
   scene.add(sun);
-  const fill = new T.DirectionalLight("#b6c8dc", 0.65);
+  const fill = new T.DirectionalLight(design.fill, 0.65);
   fill.position.set(-7, 5, -3);
   scene.add(fill);
   return {

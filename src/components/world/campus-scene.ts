@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import campus from "@/data/campus.json";
 import { CHAPTERS } from "@/lib/story";
+import { VENUE_DESIGNS } from "@/lib/venue-design";
 import { createSurfaces, projectUV } from "./materials";
 type Point = number[];
 function inside(x: number, z: number, points: Point[]) {
@@ -48,17 +49,23 @@ export function createCampus(
     meshRoot = new T.Group();
   scene.add(meshRoot);
   const batches = new Map<T.Material, T.BufferGeometry[]>();
-  const wall = surfaces.surface("plaster", "#e8dfcb", 0.32, 0.42),
-    rose = surfaces.surface("plaster", "#c5aaa2", 0.32, 0.42),
-    stone = surfaces.surface("concrete", "#a49d8e", 0.4, 0.55),
+  const wall = surfaces.surface("plaster", "#f8d4c2", 0.32, 0.42),
+    rose = surfaces.surface("plaster", "#e89ab9", 0.32, 0.42),
+    stone = surfaces.surface("concrete", "#c1a6ce", 0.4, 0.55),
     trim = surfaces.surface("plaster", "#f7efdc", 0.24, 0.3),
-    roof = surfaces.surface("roof", "#b88767", 0.48, 0.9),
+    roof = surfaces.surface("roof", "#e68c82", 0.48, 0.9),
     wood = surfaces.surface("wood", "#9b846d", 0.25, 0.35),
     bark = surfaces.surface("bark", "#aa9f87", 0.22, 0.7),
-    asphalt = surfaces.surface("asphalt", "#9b9c97", 0.65, 0.4),
-    ground = surfaces.surface("ground", "#c4cead", 3.5, 0.4);
+    asphalt = surfaces.surface("asphalt", "#8c83ac", 0.65, 0.4),
+    ground = surfaces.surface("ground", "#77c9b5", 3.5, 0.4);
+  const venueWalls = Object.fromEntries(
+    Object.entries(VENUE_DESIGNS).map(([id, design]) => [
+      id,
+      surfaces.surface("plaster", design.wall, 0.32, 0.42),
+    ]),
+  );
   const glass = new T.MeshStandardMaterial({
-    color: "#425f62",
+    color: "#4fadb6",
     roughness: 0.14,
     metalness: 0.55,
     envMapIntensity: 1.2,
@@ -376,7 +383,14 @@ export function createCampus(
         depth: 0.065,
         bevelEnabled: false,
       });
-      add(g, index % 4 === 0 ? rose : wall, cx, 0, cz, a);
+      add(
+        g,
+        key ? venueWalls[chapter] : index % 4 === 0 ? rose : wall,
+        cx,
+        0,
+        cz,
+        a,
+      );
       localBox(length + 0.04, 0.055, 0.11, 0, h, 0.035, cx, cz, a, trim);
       for (let f = 1; f < floors; f++)
         localBox(

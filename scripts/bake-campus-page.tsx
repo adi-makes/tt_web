@@ -28,6 +28,7 @@ export default function Bake() {
               ? createInterior(
                   EVENTS.filter((e) => CHAPTERS[kind].events.includes(e.id)),
                   () => {},
+                  kind,
                 )
               : null;
         const model = campusModel ?? interior!;

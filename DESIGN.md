@@ -20,11 +20,13 @@ Architecture and landscaping are artistic approximations. A local plan provides 
 
 A continuous native page scroll approaches each building, enters its hallway, visits every event room, and returns outside before moving to the next location. Scrolling upward reverses the route. Room-to-room camera paths pass through the hallway. Short fades cover scene boundaries. The same renderer handles interiors and the campus. No modal, focus trap, or scroll lock is used for building entry. Event details live directly on the 3D board, with an accessible perspective-matched HTML layer for sharp text and a working contact link. There is no event popup. Native scroll progress drives a damped spring and eased corridor turns, with 240svh of page height per stop. Travel occupies the middle 84% of each interval, giving camera movement more than twice its previous scroll distance while retaining a reading pause at each room. Doors open with camera progress. Navigation buttons remain optional shortcuts.
 
+SMS uses its veranda and rectangular bays as a basis for coffered ceilings, square piers, rose plaster and teal paneling. The Seminar Complex has a faceted acoustic canopy, lavender walls and cool stone floors. The Amenity Centre carries its terracotta gable into exposed timber trusses, louvered windows and tiled floors. Lobby geometry follows the same three identities. The event rooms have separate interview, boardroom, U-shaped workshop, computer lab, discussion circle, operations bench and pitch lounge layouts.
+
 Interiors and venue groupings are conceptual previews, using existing event names. Do not invent workshop schedules.
 
 ## Tokens
 
-Plum #292734, rose #f3b4cf, sea glass #6fc6c4, ivory #fff1e1, terracotta #a05243, and garden green #496b58. Pricedown for the identity, Anton for the edition silhouette, Montserrat for controls and information.
+Plum #292734, rose #f3b4cf, sea glass #6fc6c4, ivory #fff1e1, coral terracotta #e68c82 and lavender haze #b89ac8. The campus keeps its physical textures under sunset light: teal ground, plum roads and venue-specific plaster colors. Pricedown for the identity, Anton for the edition silhouette, Montserrat for controls and information.
 
 ## Copy and UX
 

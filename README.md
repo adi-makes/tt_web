@@ -28,6 +28,7 @@ npm start
 - Explore in 3D allows dragging to look around. Wheel and vertical touch gestures always scroll the page; scrolling resumes the tour. Only the intro and actual dialogs lock page scrolling.
 - Event names, categories, prizes, registration status and organizer contact appear directly on the room boards. There is no event popup.
 - Spring-smoothed camera progress, eased corridor turns and scroll-driven doors follow native page scrolling, with extra distance at each stop to read the boards. Reduced motion bypasses camera interpolation.
+- Three venue architectures: SMS veranda and coffered rooms, faceted Seminar Complex spaces, and timber-gabled Amenity halls. All seven event rooms have different furniture layouts, with their plaster palette carried onto the exterior.
 - Seven event rooms use the existing festival programme. Room layouts and assignments are conceptual, not official workshop schedules.
 - Optional ambient sound, keyboard navigation, and replay.
 
@@ -48,6 +49,7 @@ The map is a stylized architectural interpretation. Building heights, materials,
 - `src/components/world/CampusWorld.tsx`: Three.js renderer, camera, picking, controls, and fallback.
 - `src/components/world/campus-scene.ts`: authored exterior geometry, used by the asset preparation script.
 - `src/lib/story.ts`: tour locations and related competitions.
+- `src/lib/venue-design.ts`: shared exterior/interior venue palettes and lighting colors.
 - `src/lib/festival.ts`: event names, categories, prizes, and contact.
 - `src/data/campus.json`: local OpenStreetMap extract.
 - `src/app/globals.css`: styling and responsive layouts.
