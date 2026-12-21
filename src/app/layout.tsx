@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Montserrat, Yellowtail } from "next/font/google";
 import "./globals.css";
 
@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   title: "TALENTIME 41 | SMS CUSAT",
   description:
     "TALENTIME 41, the national management festival at SMS CUSAT, Kochi. Explore management competitions, cultural nights, and the festival campus.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
