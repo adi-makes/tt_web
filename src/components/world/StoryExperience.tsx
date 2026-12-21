@@ -127,6 +127,14 @@ export function StoryExperience() {
   const [inWorld, setInWorld] = useState(false);
   const [worldRequested, setWorldRequested] = useState(false);
   const [stopIndex, setStopIndex] = useState(0);
+  const [stopScrollVh, setStopScrollVh] = useState(TOUR_STOP_SCROLL_VH);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px), (max-height: 500px)");
+    const update = () => setStopScrollVh(query.matches ? 150 : TOUR_STOP_SCROLL_VH);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const { scrollYProgress: heroProgress } = useScroll({
     target: hero,
     offset: ["start start", "end start"],
@@ -332,7 +340,7 @@ export function StoryExperience() {
           ref={world}
           id="world"
           className="world-story"
-          style={{ height: `${TOUR_STOPS.length * TOUR_STOP_SCROLL_VH}svh` }}
+          style={{ height: `${TOUR_STOPS.length * stopScrollVh}svh` }}
           aria-label="Explore the CUSAT campus story"
         >
           <div

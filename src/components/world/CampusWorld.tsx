@@ -122,7 +122,7 @@ export default function CampusWorld(props: WorldProps) {
     renderer.domElement.tabIndex = 0;
     renderer.domElement.style.touchAction = "pan-y";
     element.appendChild(renderer.domElement);
-    const mobile = element.clientWidth < 760,
+    const mobile = element.clientWidth < 760 || element.clientHeight <= 500,
       scene = new T.Scene(),
       camera = new T.PerspectiveCamera(40, 1, 0.05, 250);
     scene.background = new T.Color("#b89ac8");
@@ -177,6 +177,8 @@ export default function CampusWorld(props: WorldProps) {
       oldScene: T.Scene | null = null,
       previousZoom = 1,
       previousProgress = -1;
+    const isPortrait = () => width < 760 && height > width;
+    const isLandscapeMobile = () => height <= 500 && width > height;
     const pinWidths = [0, 0, 0, 0],
       timers = new Set<ReturnType<typeof setTimeout>>();
     function ensureInterior(chapter: number) {
@@ -242,9 +244,10 @@ export default function CampusWorld(props: WorldProps) {
       }
       const pose = poses[stop.chapter];
       target.fromArray(pose.target);
+      const scale = isPortrait() ? 1.45 : isLandscapeMobile() ? 1.15 : 1;
       offset
         .fromArray(pose.offset)
-        .multiplyScalar(settings.current.zoom * (width < 760 ? 1.45 : 1));
+        .multiplyScalar(settings.current.zoom * scale);
       pos.copy(target).add(offset);
     }
     function insidePose(
@@ -255,14 +258,17 @@ export default function CampusWorld(props: WorldProps) {
       entry = false,
     ) {
       if (stop.room === null) {
-        const x = width < 760 ? interior.locations[0] : 0;
+        const portrait = isPortrait();
+        const x = 0;
         pos.set(
           x,
           2.1,
           entry
             ? 17
-            : width < 760
-              ? 9
+            : portrait
+              ? interior.locations.length === 3
+                ? 16.5
+                : 14
               : interior.locations.length === 3
                 ? 14
                 : 10,
@@ -270,13 +276,15 @@ export default function CampusWorld(props: WorldProps) {
         target.set(x, 1.8, -1.6);
       } else {
         const x = interior.locations[stop.room];
-        pos.set(x, 1.8, -1.1);
+        pos.set(x, isPortrait() ? 1.75 : 1.8, isPortrait() ? -0.35 : -1.1);
         target.set(x, 1.35, -4.9);
       }
     }
     function view(interior: boolean, fov: number) {
-      const x = interior ? 0 : width < 760 ? 0 : -width * 0.11,
-        y = interior ? 0 : height * (width < 760 ? 0.14 : 0.02);
+      const portrait = isPortrait();
+      const landscapeMobile = isLandscapeMobile();
+      const x = interior || portrait || landscapeMobile ? 0 : -width * 0.11,
+        y = interior ? 0 : height * (portrait ? 0.03 : 0.02);
       if (
         camera.fov !== fov ||
         camera.view?.offsetX !== x ||
@@ -290,6 +298,9 @@ export default function CampusWorld(props: WorldProps) {
     const resize = () => {
       width = element.clientWidth;
       height = element.clientHeight;
+      renderer.setPixelRatio(
+        Math.min(devicePixelRatio, isPortrait() || isLandscapeMobile() ? 1.5 : 1.6),
+      );
       renderer.setSize(width, height);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -375,6 +386,11 @@ export default function CampusWorld(props: WorldProps) {
       horizontal.set(4.4 / 1000, 0, 0, 0).applyMatrix4(projection);
       vertical.set(0, -2 / 454.54545, 0, 0).applyMatrix4(projection);
       if (origin.w <= 0) {
+        element.hidden = true;
+        return;
+      }
+      const topY = ((-origin.y + origin.w) * height) / (2 * origin.w);
+      if (topY < 0) {
         element.hidden = true;
         return;
       }
@@ -501,13 +517,19 @@ export default function CampusWorld(props: WorldProps) {
           });
           view(
             true,
-            width < 760
+            isPortrait()
               ? T.MathUtils.lerp(
-                  from.room === null ? 60 : 80,
-                  to.room === null ? 60 : 80,
+                  from.room === null ? 66 : 84,
+                  to.room === null ? 66 : 84,
                   t,
                 )
-              : 57,
+              : isLandscapeMobile()
+                ? T.MathUtils.lerp(
+                    from.room === null ? 62 : 64,
+                    to.room === null ? 62 : 64,
+                    t,
+                  )
+                : 57,
           );
         } else {
           outsidePose(
@@ -540,7 +562,8 @@ export default function CampusWorld(props: WorldProps) {
         boardX,
         !!interior &&
           stop.room !== null &&
-          camera.position.z < -0.4 &&
+          cfg.visible &&
+          camera.position.z < -0.2 &&
           camera.position.z > -6.7 &&
           Math.abs(camera.position.x - boardX) < 2,
       );
