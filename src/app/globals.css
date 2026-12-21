@@ -730,7 +730,7 @@ a:focus-visible {
   touch-action: pan-y !important;
 }
 .free-roam .world-canvas canvas {
-  touch-action: none !important;
+  touch-action: pan-y !important;
 }
 .world-initializing {
   position: absolute;
@@ -908,17 +908,23 @@ dialog::backdrop {
 .credits-page {
   max-width: 800px;
   margin: 0 auto;
-  padding: 70px 25px;
+  padding: max(48px, calc(24px + env(safe-area-inset-top)))
+    max(20px, env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
 }
 .credits-page > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 13px;
   color: var(--peach);
 }
 .credits-page h1 {
   font-family: var(--font-anton), sans-serif;
-  font-size: 52px;
+  font-size: clamp(34px, 9vw, 52px);
   font-weight: 400;
-  margin: 45px 0;
+  margin: clamp(24px, 6vw, 45px) 0;
 }
 .credits-page h2 {
   font-size: 18px;
@@ -949,8 +955,9 @@ dialog::backdrop {
 }
 @media (max-width: 760px) {
   .story-header {
-    height: 74px;
-    padding: 0 5%;
+    height: calc(64px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(5%, env(safe-area-inset-right)) 0
+      max(5%, env(safe-area-inset-left));
   }
   .story-brand > span {
     font-size: 27px;
@@ -959,10 +966,15 @@ dialog::backdrop {
     font-size: 17px;
   }
   .story-header-actions {
-    gap: 19px;
+    gap: 14px;
   }
   .mission-header-button {
     font-size: 12px;
+    min-height: 44px;
+  }
+  .menu-button {
+    min-width: 44px;
+    min-height: 44px;
   }
   .menu-button svg {
     width: 22px;
@@ -1005,42 +1017,53 @@ dialog::backdrop {
     margin-left: 0.08em;
   }
   .enter-world {
-    bottom: 88px;
+    bottom: max(76px, calc(54px + env(safe-area-inset-bottom)));
     padding: 18px 23px;
     gap: 45px;
     font-size: 13px;
     white-space: nowrap;
   }
   .photo-credit {
-    bottom: 27px;
-    left: 5%;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: max(5%, env(safe-area-inset-left));
     font-size: 9px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
   }
   .arrival-top {
-    top: 25px;
-    left: 6%;
-    right: 6%;
+    top: max(22px, env(safe-area-inset-top));
+    left: max(5%, env(safe-area-inset-left));
+    right: max(5%, env(safe-area-inset-right));
     font-size: 10px;
   }
   .arrival-top button {
     font-size: 10px;
     gap: 7px;
+    min-height: 40px;
+    padding: 10px 14px;
   }
   .arrival-logo-top,
   .arrival-logo-bottom {
-    font-size: 25vw;
+    font-size: clamp(78px, 22vw, 108px);
+  }
+  .arrival-logo-bottom > span {
+    margin: 0.04em -0.14em 0 0.04em;
   }
   .arrival-logo-shadow {
-    font-size: 80vw;
+    font-size: clamp(230px, 68vw, 320px);
   }
   .arrival-logo-location {
-    font-size: 8px;
-    letter-spacing: 0.3em;
-    margin-top: 26px;
+    position: relative;
+    z-index: 2;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    margin-top: clamp(28px, 8vw, 42px);
+    text-shadow: 0 2px 12px #141125e6;
   }
   .arrival-status {
-    bottom: 36px;
-    width: 210px;
+    bottom: max(30px, env(safe-area-inset-bottom));
+    width: min(220px, 62vw);
   }
   .world-stage {
     min-height: 620px;
@@ -1049,9 +1072,9 @@ dialog::backdrop {
     height: 460svh;
   }
   .world-topline {
-    top: 95px;
-    left: 5%;
-    right: 5%;
+    top: calc(72px + env(safe-area-inset-top));
+    left: max(5%, env(safe-area-inset-left));
+    right: max(5%, env(safe-area-inset-right));
     font-size: 10px;
   }
   .world-canvas {
@@ -1060,15 +1083,15 @@ dialog::backdrop {
     height: 100%;
   }
   .world-tools {
-    top: 126px;
-    left: 5%;
-    right: 5%;
+    top: calc(100px + env(safe-area-inset-top));
+    left: max(5%, env(safe-area-inset-left));
+    right: max(5%, env(safe-area-inset-right));
   }
   .world-tools button {
-    height: 35px;
-    min-width: 35px;
+    height: 38px;
+    min-width: 38px;
     font-size: 10px;
-    padding: 0 9px;
+    padding: 0 10px;
   }
   .world-tools button:first-child {
     margin-right: auto;
@@ -1087,18 +1110,18 @@ dialog::backdrop {
     );
   }
   .chapter-panel {
-    left: 5%;
-    right: 5%;
+    left: max(4%, env(safe-area-inset-left));
+    right: max(4%, env(safe-area-inset-right));
     width: auto;
-    bottom: 155px;
-    padding: 18px 20px;
-    max-height: 280px;
+    bottom: max(136px, calc(124px + env(safe-area-inset-bottom)));
+    padding: 14px 16px;
+    max-height: 230px;
     overflow: auto;
     border-radius: 7px;
   }
   .chapter-panel h2 {
-    font-size: 21px;
-    margin-bottom: 13px;
+    font-size: 20px;
+    margin-bottom: 12px;
     letter-spacing: -0.025em;
   }
   .chapter-panel .action-button {
@@ -1106,6 +1129,7 @@ dialog::backdrop {
     font-size: 11px;
     padding: 12px 16px;
     gap: 40px;
+    min-height: 44px;
   }
   .chapter-missions {
     display: grid;
@@ -1119,6 +1143,7 @@ dialog::backdrop {
   .chapter-missions button {
     font-size: 10px;
     padding: 10px 0;
+    min-height: 40px;
     gap: 8px;
   }
   .chapter-missions button:last-child {
@@ -1131,23 +1156,27 @@ dialog::backdrop {
     font-size: 11px;
   }
   .chapter-timeline {
-    left: 5%;
-    right: 5%;
-    bottom: 58px;
+    left: max(4%, env(safe-area-inset-left));
+    right: max(4%, env(safe-area-inset-right));
+    bottom: max(46px, calc(34px + env(safe-area-inset-bottom)));
     transform: none;
-    overflow: auto;
+    justify-content: space-between;
+    overflow-x: auto;
     scrollbar-width: none;
     gap: 2px;
-    padding: 5px;
+    padding: 4px;
   }
   .chapter-timeline button {
-    font-size: 10px;
-    padding: 12px 14px;
+    flex: 1 0 auto;
+    font-size: clamp(9px, 2.45vw, 10.5px);
+    padding: 11px clamp(5px, 1.5vw, 10px);
+    min-height: 40px;
+    text-align: center;
   }
   .world-bottom {
-    left: 5%;
-    right: 5%;
-    bottom: 121px;
+    left: max(5%, env(safe-area-inset-left));
+    right: max(5%, env(safe-area-inset-right));
+    bottom: max(106px, calc(94px + env(safe-area-inset-bottom)));
     justify-content: space-between;
     font-size: 9px;
   }
@@ -1155,12 +1184,15 @@ dialog::backdrop {
     width: 65px;
   }
   .map-attribution {
-    left: 5%;
-    bottom: 24px;
+    left: max(5%, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
     font-size: 8px;
   }
   .story-menu {
-    padding: 28px;
+    padding: max(28px, env(safe-area-inset-top))
+      max(28px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(28px, env(safe-area-inset-left));
   }
   .menu-heading {
     margin-bottom: 45px;
@@ -1173,7 +1205,9 @@ dialog::backdrop {
     font-size: 11px;
   }
   .story-ending {
-    padding: 65px 5% 24px;
+    padding: 65px max(5%, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(5%, env(safe-area-inset-left));
     gap: 25px;
   }
   .story-ending h2 {
@@ -1185,15 +1219,22 @@ dialog::backdrop {
   .ending-actions button,
   .ending-actions > a {
     font-size: 12px;
+    min-height: 44px;
   }
   .story-ending footer {
     margin-top: 20px;
     flex-wrap: wrap;
     font-size: 9px;
-    gap: 20px;
+    gap: 12px 20px;
   }
   .story-ending footer > span {
     width: 100%;
+  }
+  .story-ending footer a,
+  .story-ending footer > button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
   .story-ending footer > button {
     margin-left: auto;
@@ -1231,9 +1272,9 @@ dialog::backdrop {
     min-height: 570px;
   }
   .chapter-panel {
-    bottom: 145px;
-    padding: 15px 18px;
-    max-height: 230px;
+    bottom: max(124px, calc(114px + env(safe-area-inset-bottom)));
+    padding: 12px 15px;
+    max-height: 200px;
   }
   .chapter-panel h2 {
     font-size: 19px;
@@ -1242,13 +1283,120 @@ dialog::backdrop {
     font-size: 9px;
   }
   .chapter-timeline {
-    bottom: 53px;
+    bottom: max(40px, calc(30px + env(safe-area-inset-bottom)));
   }
   .world-bottom {
-    bottom: 114px;
+    bottom: max(96px, calc(86px + env(safe-area-inset-bottom)));
   }
   .map-attribution {
-    bottom: 20px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .story-header {
+    height: calc(54px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(4.5%, env(safe-area-inset-right)) 0
+      max(4.5%, env(safe-area-inset-left));
+  }
+  .hero-sticky,
+  .world-stage {
+    min-height: 100svh;
+  }
+  .story-wordmark {
+    top: 14%;
+  }
+  .story-wordmark h1 {
+    font-size: clamp(56px, 12vw, 110px);
+  }
+  .enter-world {
+    bottom: max(22px, env(safe-area-inset-bottom));
+    padding: 12px 18px;
+    gap: 24px;
+  }
+  .photo-credit {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: max(4.5%, env(safe-area-inset-left));
+  }
+  .arrival-top {
+    top: max(16px, env(safe-area-inset-top));
+  }
+  .arrival-logo-top,
+  .arrival-logo-bottom {
+    font-size: clamp(54px, 14vh, 96px);
+  }
+  .arrival-logo-bottom > span {
+    margin: 0.04em -0.14em 0 0.04em;
+  }
+  .arrival-logo-shadow {
+    font-size: clamp(160px, 42vh, 280px);
+  }
+  .arrival-logo-location {
+    position: relative;
+    z-index: 2;
+    margin-top: 16px;
+    font-size: 8px;
+  }
+  .arrival-status {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .world-topline {
+    top: calc(60px + env(safe-area-inset-top));
+    left: max(4.5%, env(safe-area-inset-left));
+    right: max(4.5%, env(safe-area-inset-right));
+  }
+  .world-tools {
+    top: calc(56px + env(safe-area-inset-top));
+    left: auto;
+    right: max(4.5%, env(safe-area-inset-right));
+  }
+  .chapter-panel {
+    left: max(4.5%, env(safe-area-inset-left));
+    right: auto;
+    width: min(290px, 42vw);
+    bottom: max(68px, calc(58px + env(safe-area-inset-bottom)));
+    max-height: calc(100svh - 140px);
+    padding: 12px 14px;
+  }
+  .chapter-panel h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .chapter-timeline {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-width: min(92vw, 620px);
+    padding: 4px;
+  }
+  .chapter-timeline button {
+    padding: 8px 11px;
+    min-height: 36px;
+    font-size: 10px;
+  }
+  .world-bottom {
+    left: auto;
+    right: max(4.5%, env(safe-area-inset-right));
+    bottom: max(68px, calc(58px + env(safe-area-inset-bottom)));
+  }
+  .map-attribution {
+    left: max(4.5%, env(safe-area-inset-left));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .model-map-credit {
+    right: max(4.5%, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .story-menu {
+    padding: 20px 28px;
+  }
+  .menu-heading {
+    margin-bottom: 20px;
+  }
+  .story-menu > button:not(.radio-toggle),
+  .story-menu > a {
+    font-size: 24px;
+    padding: 10px 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1383,7 +1531,8 @@ dialog::backdrop {
     gap: 6px;
   }
   .model-map-credit {
-    bottom: 22px;
+    right: max(5%, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
     font-size: 8px;
   }
 }
@@ -1587,11 +1736,12 @@ dialog::backdrop {
 .board-footer a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 14px;
   color: #f3b4cf;
   pointer-events: auto;
   border-bottom: 1px solid #f3b4cf70;
-  padding: 12px 0;
+  padding: 12px 4px;
   transition:
     color 0.2s,
     border-color 0.2s;
@@ -1635,6 +1785,25 @@ dialog::backdrop {
 .board-fallback .board-footer {
   flex-wrap: wrap;
   font-size: 12px;
+}
+@media (max-width: 760px) {
+  .board-fallback .event-board-content {
+    padding: 18px;
+  }
+  .board-fallback .event-board-content h2 {
+    font-size: 24px;
+    margin: 14px 0 18px;
+  }
+  .board-fallback .board-prize {
+    padding: 14px 0;
+  }
+  .board-fallback .board-prize strong {
+    font-size: 24px;
+  }
+  .board-fallback .board-footer {
+    padding-top: 14px;
+    font-size: 11px;
+  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .chapter-timeline button,
